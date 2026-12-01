@@ -2,7 +2,7 @@
 
 namespace TerraNanotech\Theme\TerraNanotech;
 
-use TerraNanotech\Theme\TerraNanotech\Libs\YahnisElsts\PluginUpdateChecker\v5p7\PucFactory;
+use TerraNanotech\Theme\TerraNanotech\Libs\YahnisElsts\PluginUpdateChecker\v6p0\PucFactory;
 
 class Main {
     /**
