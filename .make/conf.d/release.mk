@@ -13,7 +13,7 @@ prepare-release: pot
 		echo "Adding a new section for version $$new_version."; \
 		echo "Please check and update the $(TEXT_BOLD)CHANGELOG.md$(TEXT_RESET) file accordingly."; \
 		sed -i "/<!-- Your changes go here -->/a\\\n## [$$new_version] - $$(date '+%Y-%m-%d')" CHANGELOG.md; \
-		echo "[$$new_version]: $(GIT__GIT_REPOSITORY)/compare/v$$previous_version...v$$new_version \"v$$new_version\"" >> CHANGELOG.md; \
+		echo "[$$new_version]: $(GIT__REPOSITORY)/compare/v$$previous_version...v$$new_version \"v$$new_version\"" >> CHANGELOG.md; \
 	fi; \
 	# Update the version in package.json and rebuild node modules \
 	sed -i -E "\|\"version\"\: |s|\"\: .*|\"\: \"$$new_version\",|g" package.json; \
@@ -21,6 +21,7 @@ prepare-release: pot
 #	rm package-lock.json; \
 	npm install; \
 	sed -i -E "\|\* Version\: |s|\: .*|\: $$new_version|g" style.css; \
+	sed -i -E "/^[[:space:]]*[*][[:space:]]*Copyright:/s/-[0-9]{4}/-$$(date +%Y)/" style.css; \
 	if [[ $$new_version =~ (alpha|beta) ]]; then \
 		echo "$(TEXT_COLOR_RED)$(TEXT_BOLD)Pre-release$(TEXT_RESET) version detected!"; \
 		git restore $(TRANSLATION__TEMPLATE); \
@@ -30,7 +31,7 @@ prepare-release: pot
 		sed -i "/\"Report-Msgid-Bugs-To: /c\\\"Report-Msgid-Bugs-To: $(WEBLATE__BASE_URL)/projects/$(WEBLATE__PROJECT_SLUG)/$(WEBLATE__COMPONENT_SLUG)/\\\n\"" $(TRANSLATION__TEMPLATE); \
 	else \
 		echo "$(TEXT_BOLD)Release$(TEXT_BOLD_END) version detected."; \
-		sed -i -E "\|\[in development\]\: |s|\]\: .*|\]\: $(GIT__GIT_REPOSITORY)/compare/v$$new_version...HEAD \"In Development\"|g" CHANGELOG.md; \
+		sed -i -E "\|\[in development\]\: |s|\]\: .*|\]\: $(GIT__REPOSITORY)/compare/v$$new_version...HEAD \"In Development\"|g" CHANGELOG.md; \
 		sed -i "/\"Project-Id-Version: /c\\\"Project-Id-Version: $(GENERAL__NAME_VERBOSE)\\\n\"" $(TRANSLATION__TEMPLATE); \
 		sed -i "/\"Report-Msgid-Bugs-To: /c\\\"Report-Msgid-Bugs-To: $(WEBLATE__BASE_URL)/projects/$(WEBLATE__PROJECT_SLUG)/$(WEBLATE__COMPONENT_SLUG)/\\\n\"" $(TRANSLATION__TEMPLATE); \
 	fi;
