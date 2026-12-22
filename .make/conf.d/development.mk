@@ -1,19 +1,23 @@
 # This file contains development-specific make targets for the Terra Nanotech WordPress theme.
 
+# rsync options for syncing the theme to the live server
+RSYNC_OPTIONS := \
+	--archive \
+	--verbose \
+	--compress \
+	--human-readable \
+	--progress \
+	--info=progress2 \
+	--delete \
+	--exclude-from=".make/rsync-exclude.lst" \
+	--cvs-exclude \
+	--delete-excluded
+
 # Sync the theme to the live server using rsync
 .PHONY: sync-to-live
 sync-to-live:
 	@rsync \
-		--archive \
-		--verbose \
-		--compress \
-		--human-readable \
-		--progress \
-		--info=progress2 \
-		--delete \
-		--exclude-from=".make/rsync-exclude.lst" \
-		--cvs-exclude \
-		--delete-excluded \
+		$(RSYNC_OPTIONS) \
 		-e "ssh -p $(LIVE_SERVER__SSH_PORT)" \
 		. \
 		$(LIVE_SERVER__SSH_USER)@$(LIVE_SERVER__HOST):$(LIVE_SERVER__WEBROOT)$(LIVE_SERVER__THEME_DIRECTORY)
@@ -22,16 +26,7 @@ sync-to-live:
 .PHONY: sync-to-live-dry-run
 sync-to-live-dry-run:
 	@rsync \
-		--archive \
-		--verbose \
-		--compress \
-		--human-readable \
-		--progress \
-		--info=progress2 \
-		--delete \
-		--exclude-from=".make/rsync-exclude.lst" \
-		--cvs-exclude \
-		--delete-excluded \
+		$(RSYNC_OPTIONS) \
 		--dry-run \
 		-e "ssh -p $(LIVE_SERVER__SSH_PORT)" \
 		. \
